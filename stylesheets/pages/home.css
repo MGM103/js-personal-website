@@ -168,13 +168,84 @@
 			}
 		}
 
+		.skills-grid-wrap {
+			display: contents;
+
+			@media (max-width: 768px) {
+				display: block;
+				position: relative;
+			}
+		}
+
+		.skills-swipe-indicator {
+			display: none;
+
+			@media (max-width: 768px) {
+				bottom: 0;
+				display: block;
+				left: 0;
+				pointer-events: none;
+				position: absolute;
+				right: 0;
+				top: 0;
+
+				.swipe-arrow {
+					align-items: center;
+					color: var(--color-tertiary);
+					display: flex;
+					position: absolute;
+					top: 50%;
+					transform: translateY(-50%) scale(1);
+					transition:
+						opacity 400ms cubic-bezier(0, 0, 0.2, 1),
+						transform 400ms cubic-bezier(0, 0, 0.2, 1);
+
+					&.swipe-arrow--left {
+						left: 0;
+					}
+
+					&.swipe-arrow--right {
+						right: 0;
+					}
+
+					&.swipe-arrow--inactive {
+						opacity: 0;
+						transition:
+							opacity 300ms cubic-bezier(0.4, 0, 1, 1),
+							transform 300ms cubic-bezier(0.4, 0, 1, 1);
+
+						&.swipe-arrow--left {
+							transform: translate(-4px, -50%) scale(0.85);
+						}
+
+						&.swipe-arrow--right {
+							transform: translate(4px, -50%) scale(0.85);
+						}
+					}
+
+					svg {
+						fill: none;
+						height: 20px;
+						stroke: currentColor;
+						stroke-linecap: round;
+						stroke-linejoin: round;
+						stroke-width: 2;
+						width: 20px;
+					}
+				}
+			}
+		}
+
 		.skills-container {
 			display: grid;
 			grid-template-columns: repeat(auto-fit, minmax(auto, 128px));
 			row-gap: 2rem;
 
 			@media (max-width: 768px) {
+				/* Let horizontal swipes reach the handler while vertical drags
+				   keep scrolling the page. */
 				grid-template-columns: repeat(3, 1fr);
+				touch-action: pan-y;
 			}
 		}
 
