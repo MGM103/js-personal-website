@@ -1,16 +1,33 @@
 /* Mobile-only navigation. The desktop navbar (body > header) is hidden at the
    same breakpoint; this floating button and its dialog replace it. */
 .mobile-nav-trigger {
+	--mobile-nav-button-fill: oklch(from var(--color-tertiary) 77% c h);
+	--mobile-nav-pulse-colour: color-mix(
+		in oklch,
+		var(--color-tertiary),
+		oklch(90% 0.064 250) 85%
+	);
 	align-items: center;
+	animation: mobile-nav-trigger-pulse 1.2s ease-in-out 1;
 	background: linear-gradient(
 		180deg,
-		var(--color-tertiary),
-		color-mix(in oklch, var(--color-tertiary), var(--color-primary) 22%)
+		var(--mobile-nav-button-fill),
+		color-mix(
+			in oklch,
+			var(--mobile-nav-button-fill),
+			var(--color-primary) 22%
+		)
 	);
 	border: 1px solid var(--color-secondary);
 	bottom: max(1rem, env(safe-area-inset-bottom));
-	box-shadow: inset 0 2px 7px
-		oklch(from var(--color-tertiary) l c h / var(--oklch-alpha-btn-shadow-inset));
+	box-shadow:
+		inset 0 2px 7px
+			oklch(
+				from var(--mobile-nav-button-fill) l c h /
+					var(--oklch-alpha-btn-shadow-inset)
+			),
+		inset 0 0 0 0 transparent,
+		0 0 0 0 transparent;
 	color: var(--color-secondary);
 	display: none;
 	font-size: 1.5rem;
@@ -24,6 +41,12 @@
 	/* The tertiary fill stays light in dark mode, so the mark flips to the
 	   dark surface colour for contrast. */
 	@media (prefers-color-scheme: dark) {
+		--mobile-nav-button-fill: var(--color-tertiary);
+		--mobile-nav-pulse-colour: color-mix(
+			in oklch,
+			var(--color-primary),
+			oklch(92% 0.06 250) 88%
+		);
 		color: var(--color-primary);
 	}
 
@@ -54,6 +77,36 @@
 
 	@media print {
 		display: none;
+	}
+}
+
+@keyframes mobile-nav-trigger-pulse {
+	0%,
+	100% {
+		box-shadow:
+			inset 0 2px 7px
+				oklch(
+					from var(--mobile-nav-button-fill) l c h /
+						var(--oklch-alpha-btn-shadow-inset)
+				),
+			inset 0 0 0 0 transparent,
+			0 0 0 0 transparent;
+	}
+
+	50% {
+		box-shadow:
+			inset 0 2px 7px
+				oklch(
+					from var(--mobile-nav-button-fill) l c h /
+						var(--oklch-alpha-btn-shadow-inset)
+				),
+			inset 0 0 0 3.5rem var(--mobile-nav-pulse-colour),
+			0 0 0 0.25rem
+				color-mix(
+					in oklch,
+					var(--mobile-nav-pulse-colour),
+					transparent 55%
+				);
 	}
 }
 
