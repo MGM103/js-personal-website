@@ -34,6 +34,13 @@ h4 {
 	/* hyphens: auto; */
 }
 
+html {
+	/* Disable default mobile tap flash; interactive controls define their own
+	   :active feedback instead. Inherited by all descendants, including
+	   delegated touch containers. */
+	-webkit-tap-highlight-color: transparent;
+}
+
 html,
 body {
 	overflow-x: clip;

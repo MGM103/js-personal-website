@@ -151,19 +151,34 @@
 	font: inherit;
 	line-height: 0;
 	cursor: pointer;
+	transition: opacity var(--motion-fast);
 
 	svg {
 		max-height: 64px;
 		max-width: 64px;
+		transition: transform var(--motion-fast);
 	}
 
-	&:hover svg,
-	&:focus-visible svg {
-		filter: drop-shadow(var(--glow-shadow));
+	&:active {
+		opacity: 0.75;
+
+		svg {
+			transform: scale(0.92);
+		}
+	}
+
+	@media (hover: hover) {
+		&:hover svg {
+			filter: drop-shadow(var(--glow-shadow));
+		}
 	}
 
 	&:focus-visible {
 		outline: 2px solid var(--color-tertiary);
 		outline-offset: 2px;
+
+		svg {
+			filter: drop-shadow(var(--glow-shadow));
+		}
 	}
 }
