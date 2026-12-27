@@ -1,30 +1,13 @@
-@layer pages {
-	.article {
-		margin-inline: auto;
-		max-width: 68rem;
-		padding-bottom: 1rem;
-	}
+@import url("../components/code.css") layer(components);
 
+@layer pages {
 	.article-header {
 		border-bottom: 1px solid var(--color-secondary);
 		padding-block: 1rem 3rem;
 	}
 
 	.article-back {
-		color: var(--color-tertiary);
-		display: inline-block;
-		font-size: 0.8rem;
-		letter-spacing: 0.2em;
 		margin-bottom: 2.5rem;
-		text-transform: uppercase;
-
-		&:hover {
-			color: color-mix(
-				in oklch,
-				var(--color-tertiary),
-				var(--color-secondary) 35%
-			);
-		}
 	}
 
 	.article-kicker {
@@ -63,12 +46,7 @@
 			margin-bottom: 0;
 		}
 
-		p,
-		ul,
-		ol,
-		blockquote,
-		figure,
-		pre {
+		:where(p, ul, ol, blockquote, figure, pre) {
 			margin-block: 1.25rem;
 		}
 
@@ -193,10 +171,6 @@
 		margin-inline: 0;
 	}
 
-	.article-body :is(.article-figure, .code-block) {
-		margin-block: 2rem;
-	}
-
 	.article-figure {
 		img {
 			border: 1px solid
@@ -241,9 +215,7 @@
 		}
 
 		code {
-			font-family:
-				"Space Mono",
-				monospace;
+			font-family: var(--font-body);
 			white-space: pre;
 		}
 	}
@@ -258,7 +230,7 @@
 		padding-block: 1.5rem 2.5rem;
 	}
 
-	@media (max-width: 768px) {
+	@media (width <= 768px) {
 		.article-header {
 			padding-block: 2.5rem 2rem;
 		}

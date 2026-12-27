@@ -1,30 +1,34 @@
+import { initialiseDialog } from "./dialog.js";
+
 /**********************************************************************
  * Data
  **********************************************************************/
-const EXTERNAL_LINKS = [
-	{
-		label: "LinkedIn",
-		href: "https://www.linkedin.com/in/marcus-marinelli-b1a10b1a0/",
-	},
-	{ label: "GitHub", href: "https://github.com/MGM103" },
-];
+function getNavLinks(header) {
+	const links = [];
 
-// Paths are relative to the site root; each page passes the prefix that gets
-// from its own directory back to the root ("" for index.html, "../" for
-// pages/, "../../" for pages/blog/).
-const PAGE_LINKS = [
-	{ id: "home", label: "Home", href: "index.html" },
-	{ id: "cv", label: "CV", href: "pages/cv.html" },
-	{ id: "blog", label: "Blog", href: "pages/blog.html" },
-];
+	for (const link of header.querySelectorAll(".nav-links a")) {
+		links.push({
+			label: link.textContent.trim(),
+			href: link.getAttribute("href"),
+			external: false,
+			current: link.getAttribute("aria-current") === "page",
+		});
+	}
 
-/**********************************************************************
- * DOM Elements
- **********************************************************************/
-let mobileNavTrigger;
-let mobileNavDialog;
+	for (const link of header.querySelectorAll(".external-links a")) {
+		links.push({
+			label:
+				link.getAttribute("aria-label") ||
+				link.getAttribute("title") ||
+				link.textContent.trim(),
+			href: link.getAttribute("href"),
+			external: true,
+			current: false,
+		});
+	}
 
-let pushedHistoryEntry = false;
+	return links;
+}
 
 /**********************************************************************
  * Rendering
@@ -33,7 +37,7 @@ function renderTrigger() {
 	const button = document.createElement("button");
 
 	button.type = "button";
-	button.className = "mobile-nav-trigger";
+	button.className = "mobile-nav-trigger brand-mark";
 	button.setAttribute("aria-label", "Open navigation menu");
 	button.setAttribute("aria-haspopup", "dialog");
 	button.setAttribute("aria-controls", "mobile-nav-modal");
@@ -60,7 +64,7 @@ function renderNavItem({ label, href, external, current }) {
 	return item;
 }
 
-function renderDialog(currentPage, base) {
+function renderDialog(links) {
 	const dialog = document.createElement("dialog");
 	const nav = document.createElement("nav");
 	const list = document.createElement("ul");
@@ -71,19 +75,7 @@ function renderDialog(currentPage, base) {
 	dialog.setAttribute("aria-label", "Navigation");
 
 	list.className = "mobile-nav-list";
-	list.append(
-		...PAGE_LINKS.map((link) =>
-			renderNavItem({
-				...link,
-				href: `${base}${link.href}`,
-				external: false,
-				current: link.id === currentPage,
-			}),
-		),
-		...EXTERNAL_LINKS.map((link) =>
-			renderNavItem({ ...link, external: true }),
-		),
-	);
+	list.append(...links.map((link) => renderNavItem(link)));
 
 	nav.append(list);
 
@@ -93,71 +85,64 @@ function renderDialog(currentPage, base) {
 	closeButton.setAttribute("command", "close");
 	closeButton.setAttribute("commandfor", dialog.id);
 
-	// Declarative invoker commands are not supported everywhere yet. Attaching
-	// the fallback unconditionally would close the dialog in JS first and make
-	// the browser's own close command warn that it is already closed.
-	if (!("command" in HTMLButtonElement.prototype)) {
-		closeButton.addEventListener("click", () => dialog.close());
-	}
-
 	dialog.append(nav, closeButton);
 	return dialog;
 }
 
 /**********************************************************************
- * Event Handlers
- **********************************************************************/
-function openNav() {
-	if (mobileNavDialog.open) return;
-
-	// One history entry backs the open menu, so the browser Back button
-	// dismisses it like any other layer.
-	history.pushState({ mobileNav: true }, "");
-	pushedHistoryEntry = true;
-
-	mobileNavDialog.showModal();
-}
-
-function onDialogClose() {
-	if (!pushedHistoryEntry) return;
-
-	pushedHistoryEntry = false;
-	history.back();
-}
-
-function onDialogClick(event) {
-	if (event.target === mobileNavDialog) mobileNavDialog.close();
-}
-
-function onPopState() {
-	if (!mobileNavDialog.open) return;
-
-	// The history entry is being consumed by this pop, so closing the dialog
-	// must not pop another one.
-	pushedHistoryEntry = false;
-	mobileNavDialog.close();
-}
-
-/**********************************************************************
  * Initialiser
  **********************************************************************/
-export function initialiseMobileNav(currentPage, { base = "" } = {}) {
-	mobileNavTrigger = renderTrigger();
-	mobileNavDialog = renderDialog(currentPage, base);
+export function initialiseMobileNav() {
+	const header = document.querySelector("body > header");
+	if (!header) return;
+
+	const links = getNavLinks(header);
+	const mobileNavTrigger = renderTrigger();
+	const mobileNavDialog = renderDialog(links);
+
+	let pushedHistoryEntry = false;
+
+	function openNav() {
+		if (mobileNavDialog.open) return;
+
+		// One history entry backs the open menu, so the browser Back button
+		// dismisses it like any other layer.
+		history.pushState({ mobileNav: true }, "");
+		pushedHistoryEntry = true;
+
+		mobileNavDialog.showModal();
+	}
+
+	function onDialogClose() {
+		if (!pushedHistoryEntry) return;
+
+		pushedHistoryEntry = false;
+		history.back();
+	}
+
+	function onPopState() {
+		if (!mobileNavDialog.open) return;
+
+		// The history entry is being consumed by this pop, so closing the dialog
+		// must not pop another one.
+		pushedHistoryEntry = false;
+		mobileNavDialog.close();
+	}
 
 	// The trigger replaces the navbar, so it belongs before the page content
 	// in the reading and tab order as well as in the bottom-right corner.
 	document.body.prepend(mobileNavTrigger);
 	document.body.append(mobileNavDialog);
 
+	initialiseDialog(mobileNavDialog);
+
 	mobileNavTrigger.addEventListener("click", openNav);
-	mobileNavDialog.addEventListener("click", onDialogClick);
 	mobileNavDialog.addEventListener("close", onDialogClose);
 	window.addEventListener("popstate", onPopState);
 
 	// Opening the menu on a phone and widening the window would otherwise
 	// leave a mobile-only menu on top of the desktop navbar.
-	const desktopQuery = window.matchMedia("(min-width: 769px)");
+	const desktopQuery = window.matchMedia("(width > 768px)");
 
 	desktopQuery.addEventListener("change", (event) => {
 		if (event.matches) mobileNavDialog.close();

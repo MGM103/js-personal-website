@@ -6,47 +6,44 @@
 @import url("./base.css") layer(base);
 @import url("./typography.css") layer(base);
 @import url("./components.css") layer(components);
-@import url("./animations.css") layer(utilities);
-@import url("./utilities.css") layer(utilities);
+@import url("./animations.css") layer(base);
 
-:root {
-	/* Colour variables */
-	--color-primary: oklch(98.66% 0.0021 17.19);
-	--color-secondary: oklch(6.92% 0.008 284.11);
-	--color-tertiary: oklch(54% 0.03 255);
-
-	/* Layout variables */
-	--header-height: 64px;
-	--navbar-fade-height: 2.5rem;
-	--page-padding: 2rem;
-
-	@media (max-width: 480px) {
-		/* Phones: reclaim gutter so the menu row can use larger labels. */
-		--page-padding: 1rem;
-	}
-
-	/* Native UI (scrollbars, form controls) follows the same light/dark theme. */
-	color-scheme: light dark;
-	scrollbar-color: var(--color-tertiary) var(--color-primary);
-	scrollbar-width: thin;
-
-	@media (prefers-color-scheme: dark) {
+@layer base {
+	:root {
 		/* Colour variables */
-		--color-primary: oklch(28.38% 0.0047 247.99);
-		--color-secondary: oklch(98.66% 0.0021 17.19);
-		--color-tertiary: oklch(70.34% 0.0159 70.81);
-	}
-}
+		--color-primary: oklch(98.66% 0.0021 17.19);
+		--color-secondary: oklch(6.92% 0.008 284.11);
+		--color-tertiary: oklch(54% 0.03 255);
 
-main {
-	/* Desktop clears the fixed navbar plus enough space for the oversized
-	   logo so page headings do not crowd the mark. */
-	padding-top: calc(var(--header-height) + 2rem);
+		/* Layout variables */
+		--header-height: 64px;
+		--navbar-fade-height: 2.5rem;
+		--page-padding: 2rem;
+		--content-max-width: 68rem;
 
-	/* Mobile has no fixed navbar, so the content can start closer to the top.
-	   The bottom padding keeps the footer clear of the floating menu button. */
-	@media (max-width: 768px) {
-		padding-bottom: calc(5rem + env(safe-area-inset-bottom));
-		padding-top: 1.5rem;
+		/* Typography variables */
+		--font-heading: "Neue Montreal", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+		--font-body: "Space Mono", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+		/* Shared effects */
+		--glow-shadow: 0 0 8px color-mix(in oklch, var(--color-secondary), var(--color-tertiary) 80%);
+		--backdrop-color: color-mix(in oklch, var(--color-primary), transparent 15%);
+
+		@media (width <= 480px) {
+			/* Phones: reclaim gutter so the menu row can use larger labels. */
+			--page-padding: 1rem;
+		}
+
+		/* Native UI (scrollbars, form controls) follows the same light/dark theme. */
+		color-scheme: light dark;
+		scrollbar-color: var(--color-tertiary) var(--color-primary);
+		scrollbar-width: thin;
+
+		@media (prefers-color-scheme: dark) {
+			/* Colour variables */
+			--color-primary: oklch(28.38% 0.0047 247.99);
+			--color-secondary: oklch(98.66% 0.0021 17.19);
+			--color-tertiary: oklch(70.34% 0.0159 70.81);
+		}
 	}
 }

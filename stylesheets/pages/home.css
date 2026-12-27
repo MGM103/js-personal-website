@@ -1,4 +1,18 @@
 @layer pages {
+	.content-section {
+		border-bottom: 1px solid var(--color-secondary);
+		display: flex;
+		flex-direction: column;
+		gap: 2rem;
+		margin-top: calc(var(--header-height) * 0.75);
+		min-height: 40vh;
+		padding-bottom: calc(var(--header-height) * 1.5);
+
+		h2 {
+			font-size: 2rem;
+		}
+	}
+
 	#about {
 		align-items: start;
 		display: grid;
@@ -20,7 +34,7 @@
 			display: block;
 		}
 
-		@media (max-width: 1024px) {
+		@media (width <= 1024px) {
 			grid-template-columns: 1fr;
 			img {
 				display: none;
@@ -29,7 +43,7 @@
 	}
 
 	:root {
-		--hero-title-size: 72px;
+		--hero-title-size: 4.5rem;
 	}
 
 	#hero {
@@ -49,7 +63,7 @@
 			text-transform: capitalize;
 			margin-bottom: -1rem;
 
-			@media (max-width: 768px) {
+			@media (width <= 768px) {
 				margin-bottom: unset;
 			}
 		}
@@ -61,7 +75,7 @@
 			margin-bottom: -1rem;
 			text-transform: capitalize;
 
-			@media (max-width: 768px) {
+			@media (width <= 768px) {
 				/* Matches the h1's leading so both headings read as one block. */
 				line-height: 1.2;
 			}
@@ -81,7 +95,7 @@
 				max-height: 64px;
 				flex: 1;
 
-				@media (max-width: 768px) {
+				@media (width <= 768px) {
 					flex: unset;
 				}
 			}
@@ -91,7 +105,7 @@
 				margin: 0;
 			}
 
-			@media (max-width: 1024px) {
+			@media (width <= 1024px) {
 				width: 100%;
 			}
 		}
@@ -112,7 +126,7 @@
 			--mobile-bubble-tint: 35%;
 		}
 
-		@media (max-width: 768px) {
+		@media (width <= 768px) {
 			display: flex;
 			column-gap: unset;
 			gap: 1.5rem;
@@ -128,7 +142,7 @@
 				display: none;
 			}
 
-			@media (max-width: 768px) {
+			@media (width <= 768px) {
 				background-color: color-mix(
 					in oklch,
 					var(--color-primary),
@@ -137,7 +151,6 @@
 				border: 1px solid var(--color-secondary);
 				flex-direction: row;
 				gap: 0.25rem;
-				justify-content: initial;
 				padding: 0.25rem;
 
 				/* Containing block + stacking context for the bubble. */
@@ -155,9 +168,9 @@
 					pointer-events: none;
 					position: absolute;
 					transition:
-						transform 250ms ease,
-						width 250ms ease,
-						height 250ms ease;
+						transform var(--motion-slow),
+						width var(--motion-slow),
+						height var(--motion-slow);
 					z-index: -1;
 
 					/* Avoids animating the entry glide on first placement. */
@@ -171,7 +184,7 @@
 		.skills-grid-wrap {
 			display: contents;
 
-			@media (max-width: 768px) {
+			@media (width <= 768px) {
 				display: block;
 				position: relative;
 			}
@@ -180,14 +193,11 @@
 		.skills-swipe-indicator {
 			display: none;
 
-			@media (max-width: 768px) {
-				bottom: 0;
+			@media (width <= 768px) {
 				display: block;
-				left: 0;
+				inset: 0;
 				pointer-events: none;
 				position: absolute;
-				right: 0;
-				top: 0;
 
 				.swipe-arrow {
 					align-items: center;
@@ -197,8 +207,8 @@
 					top: 50%;
 					transform: translateY(-50%) scale(1);
 					transition:
-						opacity 400ms cubic-bezier(0, 0, 0.2, 1),
-						transform 400ms cubic-bezier(0, 0, 0.2, 1);
+						opacity var(--motion-enter),
+						transform var(--motion-enter);
 
 					&.swipe-arrow--left {
 						left: 0;
@@ -211,8 +221,8 @@
 					&.swipe-arrow--inactive {
 						opacity: 0;
 						transition:
-							opacity 300ms cubic-bezier(0.4, 0, 1, 1),
-							transform 300ms cubic-bezier(0.4, 0, 1, 1);
+							opacity var(--motion-exit),
+							transform var(--motion-exit);
 
 						&.swipe-arrow--left {
 							transform: translate(-4px, -50%) scale(0.85);
@@ -224,12 +234,7 @@
 					}
 
 					svg {
-						fill: none;
 						height: 20px;
-						stroke: currentColor;
-						stroke-linecap: round;
-						stroke-linejoin: round;
-						stroke-width: 2;
 						width: 20px;
 					}
 				}
@@ -241,20 +246,11 @@
 			grid-template-columns: repeat(auto-fit, minmax(auto, 128px));
 			row-gap: 2rem;
 
-			@media (max-width: 768px) {
+			@media (width <= 768px) {
 				/* Let horizontal swipes reach the handler while vertical drags
 				   keep scrolling the page. */
 				grid-template-columns: repeat(3, 1fr);
 				touch-action: pan-y;
-			}
-		}
-
-		#skill-modal {
-			background-color: var(--color-primary);
-			color: inherit;
-
-			&::backdrop {
-				background: color-mix(in srgb, var(--color-primary), transparent 15%);
 			}
 		}
 
@@ -270,24 +266,29 @@
 				padding-block: 3rem;
 
 				svg {
-					animation: hovering 5s ease-in-out infinite;
+					animation: var(--animation-hover);
 				}
 
-				#icon-reflection {
+				&::after {
 					position: absolute;
 					bottom: 1rem;
 					left: 50%;
 					transform: translateX(-50%);
 					width: 85%;
 					height: 16px;
+					content: "";
 					background: radial-gradient(
 						ellipse at center,
-						color-mix(in srgb, var(--color-secondary), transparent 35%) 0%,
+						color-mix(
+							in oklch,
+							var(--color-secondary),
+							transparent 35%
+						) 0%,
 						transparent 78%
 					);
 				}
 
-				@media (max-width: 768px) {
+				@media (width <= 768px) {
 					display: none;
 				}
 			}
@@ -304,7 +305,7 @@
 			}
 
 			/* Mobile: the icon becomes a labelled button at the bottom of the dialog. */
-			@media (max-width: 768px) {
+			@media (width <= 768px) {
 				border: 1px solid var(--color-tertiary);
 				line-height: normal;
 				margin-top: 1.5rem;
@@ -318,11 +319,6 @@
 
 				.close-label {
 					display: inline;
-				}
-
-				/* The glow below only targets the icon, which is hidden here. */
-				&:focus-visible {
-					outline: 2px solid var(--color-tertiary);
 				}
 			}
 		}

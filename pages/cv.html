@@ -18,15 +18,15 @@
     <header>
       <a
         href="../index.html"
-        class="logo"
+        class="logo brand-mark"
         title="Marcus Marinelli — home"
         aria-label="Marcus Marinelli — home"
         >M<sup>2</sup></a
       >
 
       <nav class="nav-links" aria-label="Pages">
+        <a href="../index.html">Home</a>
         <a href="cv.html" aria-current="page">CV</a>
-        <a href="blog.html">Blog</a>
       </nav>
 
       <div class="external-links">
@@ -35,22 +35,11 @@
           target="_blank"
           rel="noopener"
           title="GitHub"
+          aria-label="GitHub"
           class="outline-btn"
         >
-          <svg
-            width="800px"
-            height="800px"
-            viewBox="0 0 192 192"
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-          >
-            <path
-              stroke="currentColor"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="12"
-              d="M120.755 170c.03-4.669.059-20.874.059-27.29 0-9.272-3.167-15.339-6.719-18.41 22.051-2.464 45.201-10.863 45.201-49.067 0-10.855-3.824-19.735-10.175-26.683 1.017-2.516 4.413-12.63-.987-26.32 0 0-8.296-2.672-27.202 10.204-7.912-2.213-16.371-3.308-24.784-3.352-8.414.044-16.872 1.14-24.785 3.352C52.457 19.558 44.162 22.23 44.162 22.23c-5.4 13.69-2.004 23.804-.987 26.32C36.824 55.498 33 64.378 33 75.233c0 38.204 23.149 46.603 45.2 49.067-3.551 3.071-6.719 9.138-6.719 18.41 0 6.416.03 22.621.059 27.29M27 130c9.939.703 15.67 9.735 15.67 9.735 8.834 15.199 23.178 10.803 28.815 8.265"
-            ></path>
+          <svg aria-hidden="true" focusable="false">
+            <use href="../assets/ui-icons.svg#github"></use>
           </svg>
         </a>
 
@@ -59,52 +48,22 @@
           target="_blank"
           rel="noopener"
           title="LinkedIn"
+          aria-label="LinkedIn"
           class="outline-btn"
         >
-          <svg
-            width="800px"
-            height="800px"
-            viewBox="0 0 20 20"
-            version="1.1"
-            xmlns="http://www.w3.org/2000/svg"
-            xmlns:xlink="http://www.w3.org/1999/xlink"
-          >
-            <g
-              id="Page-1"
-              stroke="none"
-              stroke-width="1"
-              fill="none"
-              fill-rule="evenodd"
-            >
-              <g
-                id="Dribbble-Light-Preview"
-                transform="translate(-180.000000, -7479.000000)"
-                fill="#000000"
-              >
-                <g id="icons" transform="translate(56.000000, 160.000000)">
-                  <path
-                    d="M144,7339 L140,7339 L140,7332.001 C140,7330.081 139.153,7329.01 137.634,7329.01 C135.981,7329.01 135,7330.126 135,7332.001 L135,7339 L131,7339 L131,7326 L135,7326 L135,7327.462 C135,7327.462 136.255,7325.26 139.083,7325.26 C141.912,7325.26 144,7326.986 144,7330.558 L144,7339 L144,7339 Z M126.442,7323.921 C125.093,7323.921 124,7322.819 124,7321.46 C124,7320.102 125.093,7319 126.442,7319 C127.79,7319 128.883,7320.102 128.883,7321.46 C128.884,7322.819 127.79,7323.921 126.442,7323.921 L126.442,7323.921 Z M124,7339 L129,7339 L129,7326 L124,7326 L124,7339 Z"
-                    id="linkedin-[#161]"
-                    fill="currentColor"
-                  ></path>
-                </g>
-              </g>
-            </g>
+          <svg aria-hidden="true" focusable="false">
+            <use href="../assets/ui-icons.svg#linkedin"></use>
           </svg>
         </a>
       </div>
     </header>
 
     <main>
-      <div class="cv">
+      <div class="cv page-container">
         <!-- Component: CV intro -->
         <section class="cv-intro">
-          <a class="cv-back-link" href="../index.html"
-            >&larr; Back to home</a
-          >
-
           <img
-            src="../assets/images/cv_cropped_photo.jpg"
+            src="../assets/images/cv_cropped_photo.webp"
             alt="Marcus Marinelli"
             width="2892"
             height="3113"
@@ -124,37 +83,16 @@
                  above and the footer link instead. -->
             <ul class="print-contact">
               <li>
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <rect x="3" y="5" width="18" height="14" rx="2" />
-                  <path d="m3 7 9 6 9-6" />
+                <svg aria-hidden="true" focusable="false">
+                  <use href="../assets/ui-icons.svg#mail"></use>
                 </svg>
                 <a href="mailto:marcus.marinelli3@gmail.com"
                   >marcus.marinelli3@gmail.com</a
                 >
               </li>
               <li>
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path
-                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"
-                  />
+                <svg aria-hidden="true" focusable="false">
+                  <use href="../assets/ui-icons.svg#phone"></use>
                 </svg>
                 <a href="tel:+61400134226">+61 400 134 226</a>
               </li>
@@ -166,37 +104,15 @@
                 download="marcus-marinelli-cv.pdf"
                 type="application/pdf"
               >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path d="M12 3v12" />
-                  <path d="m7 10 5 5 5-5" />
-                  <path d="M5 21h14" />
+                <svg aria-hidden="true" focusable="false">
+                  <use href="../assets/ui-icons.svg#download"></use>
                 </svg>
                 Download PDF
               </a>
 
               <button class="outline-btn" id="cv-print" type="button">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path d="M6 9V3h12v6" />
-                  <path d="M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2" />
-                  <rect x="6" y="14" width="12" height="7" rx="1" />
+                <svg aria-hidden="true" focusable="false">
+                  <use href="../assets/ui-icons.svg#print"></use>
                 </svg>
                 Print
               </button>
@@ -439,12 +355,6 @@
               >. My username in this contest was 0xNelli.
             </li>
             <li>
-              I have a technical blog in which I reflect on the learnings of
-              developing new side-projects and the outcomes of code audit
-              contests. The articles I have written can be found
-              <a href="blog.html">here</a>.
-            </li>
-            <li>
               I enjoy learning new programming languages and building new
               projects, which can be seen in my
               <a href="https://github.com/MGM103" target="_blank" rel="noopener"
@@ -471,11 +381,16 @@
           </ul>
         </section>
 
-        <footer>
-          <span class="copyright">&copy; 2026 Marcus Marinelli</span>
-          <a href="mailto:marcus.marinelli3@gmail.com">Contact me</a>
-        </footer>
+        <nav class="cv-end-nav" aria-label="End of CV navigation">
+          <a class="back-link" href="../index.html">&larr; Back to home</a>
+          <a class="back-link" href="#top">Back to top &uarr;</a>
+        </nav>
       </div>
     </main>
+
+    <footer>
+      <span class="copyright">&copy; 2026 Marcus Marinelli</span>
+      <a href="mailto:marcus.marinelli3@gmail.com">Contact me</a>
+    </footer>
   </body>
 </html>

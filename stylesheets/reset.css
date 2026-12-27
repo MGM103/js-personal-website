@@ -28,7 +28,7 @@ h2,
 h3,
 h4 {
 	/* Help prevent overflow of long words/names/URLs */
-	word-break: break-word;
+	overflow-wrap: break-word;
 
 	/* Optional, not supported for all languages */
 	/* hyphens: auto; */
@@ -85,9 +85,5 @@ summary {
 		animation-iteration-count: 1 !important;
 		transition-duration: 0.01ms !important;
 		scroll-behavior: auto !important;
-	}
-
-	html {
-		scroll-behavior: initial;
 	}
 }

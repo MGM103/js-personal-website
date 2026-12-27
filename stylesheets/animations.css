@@ -1,14 +1,25 @@
-@keyframes fade-in {
-	0% {
-		opacity: 0;
-	}
-	100% {
-		opacity: 1;
-	}
-}
+/* Global motion catalog: shared durations, easings, transition shorthands,
+   and named keyframe animations used across the site. */
+:root {
+	--ease-standard: ease;
+	--ease-in-out: ease-in-out;
+	--ease-decelerate: cubic-bezier(0, 0, 0.2, 1);
+	--ease-accelerate: cubic-bezier(0.4, 0, 1, 1);
 
-.fade-in {
-	animation: fade-in 4s ease;
+	--duration-fast: 150ms;
+	--duration-base: 200ms;
+	--duration-slow: 250ms;
+	--duration-exit: 300ms;
+	--duration-enter: 400ms;
+
+	--motion-fast: var(--duration-fast) var(--ease-standard);
+	--motion-base: var(--duration-base) var(--ease-standard);
+	--motion-slow: var(--duration-slow) var(--ease-standard);
+	--motion-enter: var(--duration-enter) var(--ease-decelerate);
+	--motion-exit: var(--duration-exit) var(--ease-accelerate);
+
+	--animation-hover: hovering 5s var(--ease-in-out) infinite;
+	--animation-nav-pulse: mobile-nav-trigger-pulse 1.2s var(--ease-in-out) 1;
 }
 
 @keyframes hovering {
@@ -23,6 +34,32 @@
 	}
 }
 
-.hovering {
-	animation: hovering 5s ease-in-out;
+@keyframes mobile-nav-trigger-pulse {
+	0%,
+	100% {
+		box-shadow:
+			inset 0 2px 7px
+				oklch(
+					from var(--mobile-nav-button-fill) l c h /
+						var(--oklch-alpha-btn-shadow-inset)
+				),
+			inset 0 0 0 0 transparent,
+			0 0 0 0 transparent;
+	}
+
+	50% {
+		box-shadow:
+			inset 0 2px 7px
+				oklch(
+					from var(--mobile-nav-button-fill) l c h /
+						var(--oklch-alpha-btn-shadow-inset)
+				),
+			inset 0 0 0 3.5rem var(--mobile-nav-pulse-colour),
+			0 0 0 0.25rem
+				color-mix(
+					in oklch,
+					var(--mobile-nav-pulse-colour),
+					transparent 55%
+				);
+	}
 }

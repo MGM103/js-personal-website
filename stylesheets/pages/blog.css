@@ -1,10 +1,4 @@
 @layer pages {
-	.blog {
-		margin-inline: auto;
-		max-width: 68rem;
-		padding-bottom: 1rem;
-	}
-
 	.blog-header {
 		border-bottom: 1px solid var(--color-secondary);
 		padding-block: 1rem 3rem;
@@ -21,7 +15,7 @@
 			max-width: 46ch;
 		}
 
-		@media (max-width: 768px) {
+		@media (width <= 768px) {
 			padding-block: 2.5rem 2rem;
 		}
 	}
@@ -51,7 +45,7 @@
 		h2 {
 			font-size: clamp(1.4rem, 2.6vw, 1.9rem);
 			line-height: 1.2;
-			transition: color 150ms ease;
+			transition: color var(--motion-fast);
 		}
 
 		/* Pointer-only hover keeps touch browsers from leaving a tapped card
@@ -94,11 +88,16 @@
 		text-transform: uppercase;
 
 		span {
-			transition: transform 150ms ease;
+			transition: transform var(--motion-fast);
 		}
 	}
 
-	@media (max-width: 768px) {
+	.blog-empty {
+		color: var(--color-tertiary);
+		padding-block: 3rem;
+	}
+
+	@media (width <= 768px) {
 		.post-card-link {
 			gap: 0.75rem;
 			grid-template-columns: 1fr;

@@ -14,34 +14,27 @@ body > header {
 	z-index: 1;
 
 	&::before {
+		--fade-mask: linear-gradient(
+			180deg,
+			black 0%,
+			black 50%,
+			rgb(0 0 0 / 0.85) 65%,
+			rgb(0 0 0 / 0.5) 80%,
+			rgb(0 0 0 / 0.15) 92%,
+			transparent 100%
+		);
 		-webkit-backdrop-filter: blur(10px);
 		backdrop-filter: blur(10px);
 		bottom: calc(-1 * var(--navbar-fade-height));
 		content: "";
 		left: 0;
-		-webkit-mask-image: linear-gradient(
-			180deg,
-			black 0%,
-			black 50%,
-			rgb(0 0 0 / 0.85) 65%,
-			rgb(0 0 0 / 0.5) 80%,
-			rgb(0 0 0 / 0.15) 92%,
-			transparent 100%
-		);
-		mask-image: linear-gradient(
-			180deg,
-			black 0%,
-			black 50%,
-			rgb(0 0 0 / 0.85) 65%,
-			rgb(0 0 0 / 0.5) 80%,
-			rgb(0 0 0 / 0.15) 92%,
-			transparent 100%
-		);
+		-webkit-mask-image: var(--fade-mask);
+		mask-image: var(--fade-mask);
 		opacity: 0;
 		pointer-events: none;
 		position: absolute;
 		top: 0;
-		transition: opacity 200ms ease;
+		transition: opacity var(--motion-base);
 		width: 100%;
 		z-index: -1;
 	}
@@ -69,7 +62,7 @@ body > header {
 		pointer-events: none;
 		position: absolute;
 		top: 0;
-		transition: opacity 200ms ease;
+		transition: opacity var(--motion-base);
 		width: 100%;
 		z-index: -1;
 	}
@@ -82,26 +75,11 @@ body > header {
 	.logo {
 		color: var(--color-secondary);
 		font-size: 2.5rem;
-		transition: filter 200ms ease;
+		transition: filter var(--motion-base);
 
 		&:hover,
 		&:focus-visible {
-			filter: drop-shadow(
-				0 0 8px
-					color-mix(
-						in oklch,
-						var(--color-secondary),
-						var(--color-tertiary) 80%
-					)
-			);
-		}
-
-		sup {
-			font-size: 0.5em;
-			line-height: 0;
-			margin-left: 0.05em;
-			position: relative;
-			top: -0.55em;
+			filter: drop-shadow(var(--glow-shadow));
 		}
 	}
 
@@ -122,8 +100,8 @@ body > header {
 			padding-block: 0.3rem 0.1rem;
 			text-transform: uppercase;
 			transition:
-				color 150ms ease,
-				border-color 150ms ease;
+				color var(--motion-fast),
+				border-color var(--motion-fast);
 
 			&:hover {
 				color: var(--color-tertiary);
@@ -140,7 +118,7 @@ body > header {
 			}
 		}
 
-		@media (max-width: 900px) {
+		@media (width <= 900px) {
 			gap: 1.5rem;
 			margin-left: 1.75rem;
 		}
@@ -154,10 +132,14 @@ body > header {
 		gap: 0.5rem;
 		height: 2.5rem;
 		width: fit-content;
+
+		.outline-btn {
+			height: 100%;
+		}
 	}
 
 	/* Mobile navigation lives in a floating button and dialog instead. */
-	@media (max-width: 768px) {
+	@media (width <= 768px) {
 		display: none;
 	}
 }

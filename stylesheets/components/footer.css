@@ -1,4 +1,4 @@
-footer {
+body > footer {
 	align-items: baseline;
 	display: flex;
 	flex-wrap: wrap;
@@ -6,4 +6,15 @@ footer {
 	gap: 0.25rem 1.5rem;
 	justify-content: space-between;
 	padding-block: 0.75rem;
+	padding-inline: var(--page-padding);
+
+	@media (width <= 768px) {
+		padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+	}
+}
+
+body:has(.page-container) > footer {
+	margin-inline: auto;
+	max-width: calc(var(--content-max-width) + 2 * var(--page-padding));
+	width: 100%;
 }

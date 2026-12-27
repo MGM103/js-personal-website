@@ -1,10 +1,4 @@
 @layer pages {
-	.cv {
-		margin-inline: auto;
-		max-width: 68rem;
-		padding-bottom: 1rem;
-	}
-
 	.cv-intro {
 		align-items: stretch;
 		border-bottom: 1px solid var(--color-secondary);
@@ -29,19 +23,14 @@
 
 		.cv-role {
 			color: var(--color-tertiary);
-			font-family:
-				"Neue Montreal",
-				system-ui,
-				-apple-system,
-				BlinkMacSystemFont,
-				sans-serif;
+			font-family: var(--font-heading);
 			font-size: clamp(1.25rem, 3vw, 1.75rem);
 			font-weight: 500;
 			line-height: 1.2;
 			margin-top: 0.25rem;
 		}
 
-		@media (max-width: 768px) {
+		@media (width <= 768px) {
 			align-items: start;
 			gap: 1.5rem;
 			grid-template-columns: 1fr;
@@ -59,27 +48,6 @@
 		flex-direction: column;
 	}
 
-	.cv-back-link {
-		color: var(--color-tertiary);
-		font-size: 0.8rem;
-		grid-column: 1 / -1;
-		justify-self: start;
-		letter-spacing: 0.2em;
-		text-transform: uppercase;
-
-		&:hover {
-			color: color-mix(
-				in oklch,
-				var(--color-tertiary),
-				var(--color-secondary) 35%
-			);
-		}
-
-		@media (max-width: 768px) {
-			display: none;
-		}
-	}
-
 	.cv-email {
 		margin-top: 1rem;
 
@@ -88,7 +56,7 @@
 			text-decoration: underline;
 			text-decoration-color: var(--color-tertiary);
 			text-underline-offset: 0.2em;
-			transition: color 150ms ease;
+			transition: color var(--motion-fast);
 
 			&:hover {
 				color: color-mix(
@@ -116,7 +84,6 @@
 		.outline-btn {
 			color: var(--color-secondary);
 			gap: 0.5rem;
-			height: auto;
 			padding-block: 0.55rem;
 			padding-inline: 0.9rem;
 
@@ -185,7 +152,7 @@
 			}
 		}
 
-		@media (max-width: 768px) {
+		@media (width <= 768px) {
 			grid-template-columns: 1fr;
 			row-gap: 0.5rem;
 		}
@@ -230,7 +197,7 @@
 			margin: 0;
 		}
 
-		@media (max-width: 768px) {
+		@media (width <= 768px) {
 			.skill-group {
 				grid-template-columns: 1fr;
 				row-gap: 0.2rem;
@@ -256,6 +223,15 @@
 		}
 	}
 
+	.cv-end-nav {
+		align-items: baseline;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem 1.5rem;
+		justify-content: space-between;
+		padding-top: 2rem;
+	}
+
 	/* Print: keep the HTML as the source of truth for the downloadable document */
 	@media print {
 		@page {
@@ -267,14 +243,14 @@
 		body {
 			background: #fff;
 			color: #000;
-			font-family: "Neue Montreal", system-ui, sans-serif;
+			font-family: var(--font-heading);
 			font-size: 10pt;
 			line-height: 1.45;
 		}
 
 		body > header,
 		.cv-actions,
-		.cv-back-link,
+		.cv-end-nav,
 		.cv-email,
 		footer {
 			display: none;
@@ -284,7 +260,7 @@
 			padding: 0;
 		}
 
-		.cv {
+		.page-container {
 			max-width: none;
 			padding: 0;
 		}

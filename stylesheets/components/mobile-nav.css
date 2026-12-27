@@ -8,7 +8,7 @@
 		oklch(90% 0.064 250) 85%
 	);
 	align-items: center;
-	animation: mobile-nav-trigger-pulse 1.2s ease-in-out 1;
+	animation: var(--animation-nav-pulse);
 	background: linear-gradient(
 		180deg,
 		var(--mobile-nav-button-fill),
@@ -50,14 +50,6 @@
 		color: var(--color-primary);
 	}
 
-	sup {
-		font-size: 0.5em;
-		line-height: 0;
-		margin-left: 0.05em;
-		position: relative;
-		top: -0.55em;
-	}
-
 	&:hover {
 		filter: brightness(1.03);
 	}
@@ -71,7 +63,7 @@
 		outline-offset: 3px;
 	}
 
-	@media (max-width: 768px) {
+	@media (width <= 768px) {
 		display: flex;
 	}
 
@@ -80,48 +72,8 @@
 	}
 }
 
-@keyframes mobile-nav-trigger-pulse {
-	0%,
-	100% {
-		box-shadow:
-			inset 0 2px 7px
-				oklch(
-					from var(--mobile-nav-button-fill) l c h /
-						var(--oklch-alpha-btn-shadow-inset)
-				),
-			inset 0 0 0 0 transparent,
-			0 0 0 0 transparent;
-	}
-
-	50% {
-		box-shadow:
-			inset 0 2px 7px
-				oklch(
-					from var(--mobile-nav-button-fill) l c h /
-						var(--oklch-alpha-btn-shadow-inset)
-				),
-			inset 0 0 0 3.5rem var(--mobile-nav-pulse-colour),
-			0 0 0 0.25rem
-				color-mix(
-					in oklch,
-					var(--mobile-nav-pulse-colour),
-					transparent 55%
-				);
-	}
-}
-
 .mobile-nav-modal {
-	background-color: var(--color-primary);
-	/* Matches the framed skills dialog: heavy current-colour border and the
-	   same inner padding. */
-	border: 3px solid var(--color-secondary);
-	color: var(--color-secondary);
-	padding: 1rem;
 	width: min(20rem, calc(100% - 2 * var(--page-padding)));
-
-	&::backdrop {
-		background: color-mix(in srgb, var(--color-primary), transparent 15%);
-	}
 }
 
 .mobile-nav-list {
@@ -144,7 +96,7 @@
 		justify-content: space-between;
 		min-height: 3.25rem;
 		padding-block: 0.75rem;
-		transition: color 150ms ease;
+		transition: color var(--motion-fast);
 
 		/* External links inherit the base ↗ pseudo-element, which becomes a
 		   flex item pinned to the far edge of the row. */
@@ -189,7 +141,6 @@
 }
 
 .mobile-nav-close {
-	height: auto;
 	justify-content: center;
 	margin-top: 1.25rem;
 	padding-block: 0.75rem;
@@ -199,12 +150,4 @@
 		outline: 2px solid var(--color-tertiary);
 		outline-offset: 2px;
 	}
-}
-
-/* showModal() makes the rest of the page inert, but browsers can still pan
-   the document behind the backdrop. Locking the root element with CSS keeps
-   the background still without any scroll-handling JavaScript. */
-html:has(.mobile-nav-modal[open]),
-body:has(.mobile-nav-modal[open]) {
-	overflow: hidden;
 }

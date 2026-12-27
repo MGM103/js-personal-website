@@ -1,0 +1,18 @@
+dialog {
+	background-color: var(--color-primary);
+	border: 3px solid var(--color-secondary);
+	color: var(--color-secondary);
+	padding: 1rem;
+
+	&::backdrop {
+		background: var(--backdrop-color);
+	}
+}
+
+/* showModal() makes the rest of the page inert, but browsers can still pan
+   the document behind the backdrop. Locking the root element with CSS keeps
+   the background still without any scroll-handling JavaScript. */
+html:has(dialog[open]),
+body:has(dialog[open]) {
+	overflow: hidden;
+}
