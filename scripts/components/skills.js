@@ -112,6 +112,7 @@ export function initialiseSkills() {
 	let bubblePlaced = false;
 	let swipeState = null;
 	let suppressSkillClick = false;
+	const skillTapAnimations = new WeakMap();
 
 	function renderSkillCategory(category) {
 		skillsContainer.replaceChildren();
@@ -228,7 +229,13 @@ export function initialiseSkills() {
 		const category = button.dataset.target;
 		if (!category) return;
 
-		setCategory(category);
+		const direction = mobileQuery.matches
+			? Math.sign(
+					categories.indexOf(category) - categories.indexOf(activeCategory),
+				)
+			: 0;
+
+		setCategory(category, direction);
 	}
 
 	// Horizontal swipe on the icon grid (mobile only). A click is suppressed after
@@ -330,6 +337,36 @@ export function initialiseSkills() {
 		}
 	}
 
+	function animateSkillTap(button) {
+		if (prefersReducedMotion.matches) return;
+
+		const svg = button.querySelector("svg");
+		if (!svg?.animate) return;
+
+		skillTapAnimations.get(svg)?.cancel();
+
+		const glowShadow = getComputedStyle(button)
+			.getPropertyValue("--glow-shadow")
+			.trim();
+		const glowFilter = glowShadow
+			? `drop-shadow(${glowShadow})`
+			: "drop-shadow(0 0 0 transparent)";
+
+		const animation = svg.animate(
+			[
+				{ transform: "scale(0.88)", filter: glowFilter },
+				{ offset: 0.35, transform: "scale(1.03)", filter: glowFilter },
+				{
+					transform: "scale(1)",
+					filter: "drop-shadow(0 0 0 transparent)",
+				},
+			],
+			{ duration: 190, easing: "ease-out" },
+		);
+
+		skillTapAnimations.set(svg, animation);
+	}
+
 	function onSkillClick(event) {
 		if (suppressSkillClick) {
 			suppressSkillClick = false;
@@ -345,6 +382,7 @@ export function initialiseSkills() {
 
 		if (!skill) return;
 
+		animateSkillTap(button);
 		renderSkillModal(skill);
 	}
 

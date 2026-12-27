@@ -2,10 +2,53 @@ dialog {
 	background-color: var(--color-primary);
 	border: 3px solid var(--color-secondary);
 	color: var(--color-secondary);
+	opacity: 0;
 	padding: 1rem;
+	transform: translateY(6px) scale(0.95);
+	transition:
+		opacity var(--duration-fast) var(--ease-accelerate),
+		transform var(--duration-fast) var(--ease-accelerate),
+		overlay var(--duration-fast) var(--ease-accelerate) allow-discrete,
+		display var(--duration-fast) var(--ease-accelerate) allow-discrete;
+	transition-behavior: allow-discrete;
 
 	&::backdrop {
 		background: var(--backdrop-color);
+		opacity: 0;
+		transition:
+			opacity var(--duration-fast) var(--ease-accelerate),
+			overlay var(--duration-fast) var(--ease-accelerate) allow-discrete,
+			display var(--duration-fast) var(--ease-accelerate) allow-discrete;
+		transition-behavior: allow-discrete;
+	}
+
+	&[open] {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+		transition:
+			opacity var(--duration-base) var(--ease-decelerate),
+			transform var(--duration-base) var(--ease-decelerate),
+			overlay var(--duration-base) var(--ease-decelerate) allow-discrete,
+			display var(--duration-base) var(--ease-decelerate) allow-discrete;
+
+		&::backdrop {
+			opacity: 1;
+			transition:
+				opacity var(--duration-base) var(--ease-decelerate),
+				overlay var(--duration-base) var(--ease-decelerate) allow-discrete,
+				display var(--duration-base) var(--ease-decelerate) allow-discrete;
+		}
+	}
+}
+
+@starting-style {
+	dialog[open] {
+		opacity: 0;
+		transform: translateY(6px) scale(0.95);
+	}
+
+	dialog[open]::backdrop {
+		opacity: 0;
 	}
 }
 

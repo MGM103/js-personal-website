@@ -311,7 +311,18 @@
 				margin-top: 1.5rem;
 				padding-block: 0.5rem;
 				position: static;
+				transition: background-color var(--motion-fast);
 				width: 100%;
+
+				&:active {
+					background-color: color-mix(
+						in oklch,
+						var(--color-tertiary) 25%,
+						transparent
+					);
+					opacity: 1;
+					transition-duration: 0ms;
+				}
 
 				.close-icon {
 					display: none;

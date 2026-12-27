@@ -156,14 +156,19 @@
 	svg {
 		max-height: 64px;
 		max-width: 64px;
-		transition: transform var(--motion-fast);
+		transition:
+			transform var(--motion-fast),
+			filter var(--motion-fast);
 	}
 
 	&:active {
-		opacity: 0.75;
+		opacity: 0.85;
+		transition-duration: 0ms;
 
 		svg {
-			transform: scale(0.92);
+			filter: drop-shadow(var(--glow-shadow));
+			transform: scale(0.88);
+			transition-duration: 0ms;
 		}
 	}
 
