@@ -50,12 +50,16 @@
 		border-bottom: 1px solid var(--color-secondary);
 		display: flex;
 		flex-direction: column;
-		min-height: 90vh;
-		/* vh resolves against the large viewport (browser chrome hidden), so
-		   the bottom of the hero can start below the fold. svh keeps the
-		   scroll cue on screen when the page first loads; min-height lets the
-		   hero grow instead of overflowing on short screens. */
-		min-height: 90svh;
+		/* Subtract main's top padding (var(--header-height) + 2rem on desktop,
+		   1.5rem on mobile) plus 1rem of breathing room so the bottom border
+		   and scroll cue sit cleanly above the fold on any viewport height. */
+		min-height: calc(100vh - var(--header-height) - 3rem);
+		min-height: calc(100svh - var(--header-height) - 3rem);
+
+		@media (width <= 768px) {
+			min-height: calc(100vh - 2.5rem);
+			min-height: calc(100svh - 2.5rem);
+		}
 
 		h1 {
 			font-size: var(--hero-title-size);
